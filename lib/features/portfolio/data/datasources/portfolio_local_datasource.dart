@@ -27,7 +27,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         availabilityWebLabel: 'Available for Flutter Roles',
         availabilityMobileLabel: 'Open to Flutter Roles',
         stackBadge: 'Flutter · Dart · Android',
-        headline: 'Building resilient Flutter & mobile apps at scale.',
+        headline: 'Building Resilient Flutter & Mobile Apps at scale.',
         webSummary:
             "I'm Abhishek Sanga, a Mobile Application Engineer with 6.6 years of experience delivering cross-platform Flutter and native Android apps across FinTech, Incident management, Healthcare, and Logistics.",
         mobileSummary:
