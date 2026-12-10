@@ -104,7 +104,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           id: 'intesa-sanpaolo-web',
           title: 'Intesa Sanpaolo Petal',
           domainLabel: 'BANKING · FLUTTER-WEB',
-          statusBadge: 'Accenture · Live',
+          statusBadge: 'Banking',
           meta: 'Banking . Flutter Web · Flutter SDK · Accenture',
           shortDescription:
               'Web banking app for secure everyday banking.',
@@ -132,7 +132,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           id: 'intesa-sanpaolo',
           title: 'Intesa Sanpaolo Petal Trading',
           domainLabel: 'TRADING · FLUTTER-MOBILE',
-          statusBadge: 'Accenture',
+          statusBadge: 'FinTech',
           meta: 'Trading · Flutter SDK · Accenture',
           shortDescription:
           'Mobile trading app for stocks, ETFs, derivatives, and secure everyday banking.',
@@ -159,7 +159,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           id: 'squadcast',
           title: 'Squadcast Incident App',
           domainLabel: 'INCIDENT OPS · FLUTTER',
-          statusBadge: 'Live Production',
+          statusBadge: 'Incident Management',
           meta: 'Flutter Incident Ops · Riverpod · Pusher · Hive',
           shortDescription:
               'On-call incident response app with Pusher real-time notes, Hive storage, and OneSignal alerts.',

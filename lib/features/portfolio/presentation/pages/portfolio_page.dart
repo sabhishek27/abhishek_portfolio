@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/constants/app_breakpoints.dart';
 import '../../../../core/router/app_routes.dart';
@@ -189,9 +190,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                             child: ContactSection(profile: bundle.profile),
                           ),
                           if (!isMobile)
-                            _PortfolioFooter(
-                              onNavigateSection: _scrollToSection,
-                            )
+                            _PortfolioFooter()
                           else
                             const SizedBox(height: AppSpacing.gutterXl),
                         ],
@@ -209,9 +208,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
 }
 
 class _PortfolioFooter extends StatelessWidget {
-  const _PortfolioFooter({required this.onNavigateSection});
+  const _PortfolioFooter();
 
-  final ValueChanged<PortfolioSection> onNavigateSection;
+  Future<void> _openLink(String link) async {
+    final Uri url = Uri.parse(link);
+
+    // LaunchMode.externalApplication opens a new browser tab on Web
+    // and the external browser/GitHub app on mobile.
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -241,7 +248,7 @@ class _PortfolioFooter extends StatelessWidget {
                   runSpacing: AppSpacing.gutterSm,
                   children: [
                     Text(
-                      'Abhishek Sanga · Flutter & Dart Portfolio',
+                      'Abhishek Sanga · Flutter & Dart Portfolio ',
                       style: AppTypography.bodySm(color: tokens.mutedText),
                     ),
                     Row(
@@ -249,20 +256,12 @@ class _PortfolioFooter extends StatelessWidget {
                       children: [
                         _FooterLink(
                           label: 'GitHub',
-                          onTap: () =>
-                              onNavigateSection(PortfolioSection.experience),
-                        ),
-                        const SizedBox(width: AppSpacing.gutterMd),
-                        _FooterLink(
-                          label: 'pub.dev',
-                          onTap: () =>
-                              onNavigateSection(PortfolioSection.projects),
+                          onTap: ()=> _openLink('https://github.com/sabhishek27')
                         ),
                         const SizedBox(width: AppSpacing.gutterMd),
                         _FooterLink(
                           label: 'LinkedIn',
-                          onTap: () =>
-                              onNavigateSection(PortfolioSection.contact),
+                          onTap: ()=> _openLink('https://linkedin.com/in/abhisheksanga')
                         ),
                       ],
                     ),
