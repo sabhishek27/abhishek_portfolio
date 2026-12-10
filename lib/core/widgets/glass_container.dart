@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 
-/// Frosted glassmorphism container with backdrop blur and 1px hairline border.
+/// Frosted glassmorphism container with backdrop blur and 1px hairline border .
 class GlassContainer extends StatelessWidget {
   const GlassContainer({
     required this.child,
